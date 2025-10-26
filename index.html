@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18Pinad</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+        });
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Comic+Neue:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ==================== EDITABLE STYLES ==================== */
+
+        /* EDIT: Warna latar belakang utama */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fecdd3, #e9d5ff, #fecdd3);
+            /* EDIT: Ganti warna gradient */
+            color: #1f2937;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            display: none;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            animation: pageEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8) rotate(-5deg);
+                /* EDIT: Transform awal */
+            }
+
+            70% {
+                transform: translateY(-10px) scale(1.05) rotate(2deg);
+                /* EDIT: Transform tengah */
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+                /* EDIT: Transform akhir */
+            }
+        }
+
+        /* EDIT: Warna karakter dan animasi karakter */
+        .character {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            font-size: 64px;
+            /* EDIT: Ukuran emoji karakter */
+        }
+
+        .character.one img {
+            width: 250px;
+        }
+
+        .character.two img {
+            width: 200px;
+        }
+
+        .character.three img {
+            width: 200px;
+        }
+
+        .character.no img {
+            width: 200px;
+        }
+
+        .character.four img {
+            width: 200px;
+        }
+
+        .character.five img {
+            width: 200px;
+        }
+
+        .character.six img {
+            width: 250px;
+        }
+
+
+        .character::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1, #ff69b4);
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(15px);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        i[data-lucide] {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            color: #ff5fa2;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 3px #ff8bc0);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 6px #ffb6d5);
+            }
+        }
+
+        /* EDIT: Variasi karakter dengan warna dan animasi berbeda */
+        .character.happy {
+            background: linear-gradient(135deg, #fecdd3, #fda4af);
+            animation: characterFloat 3s ease-in-out infinite, happyDance 2s ease-in-out infinite;
+        }
+
+        .character.angry {
+            background: linear-gradient(135deg, #fecaca, #fda4af);
+            animation: angryShake 0.5s ease-in-out infinite;
+        }
+
+        .character.questioning {
+            background: linear-gradient(135deg, #e9d5ff, #fda4af);
+            animation: characterFloat 4s ease-in-out infinite, questionTilt 3s ease-in-out infinite;
+        }
+
+        .character.celebrating {
+            background: linear-gradient(135deg, #fef08a, #fda4af);
+            animation: celebrateJump 2s ease-in-out infinite, rotateSlow 10s linear infinite;
+        }
+
+        .character.gift {
+            background: linear-gradient(135deg, #fbcfe8, #c4b5fd);
+            animation: giftBounce 3s ease-in-out infinite;
+        }
+
+        .character.welcome {
+            background: linear-gradient(135deg, #fecdd3, #f472b6);
+            animation: welcomeWave 2s ease-in-out infinite;
+        }
+
+        /* EDIT: Animasi karakter mengambang */
+        @keyframes characterFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+
+            /* EDIT: Posisi dan rotasi tengah */
+        }
+
+        /* EDIT: Animasi karakter happy */
+        @keyframes happyDance {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-15px) rotate(-5deg);
+            }
+
+            /* EDIT: Posisi dan rotasi 25% */
+            75% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+
+            /* EDIT: Posisi dan rotasi 75% */
+        }
+
+        /* EDIT: Animasi karakter angry */
+        @keyframes angryShake {
+
+            0%,
+            100% {
+                transform: translateX(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(-5px) rotate(-2deg);
+            }
+
+            75% {
+                transform: translateX(5px) rotate(2deg);
+            }
+        }
+
+        /* EDIT: Animasi karakter questioning */
+        @keyframes questionTilt {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(10deg) scale(1.1);
+            }
+
+            /* EDIT: Posisi, rotasi, dan scale tengah */
+        }
+
+        /* EDIT: Animasi karakter celebrating */
+        @keyframes celebrateJump {
+
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-25px) scale(1.1);
+            }
+        }
+
+        @keyframes rotateSlow {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* EDIT: Animasi karakter gift */
+        @keyframes giftBounce {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* EDIT: Animasi karakter welcome */
+        @keyframes welcomeWave {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotate(5deg) scale(1.05);
+            }
+
+            75% {
+                transform: rotate(-5deg) scale(1.05);
+            }
+        }
+
+        /* EDIT: Animasi glow karakter */
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+
+        .twinkle-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Button Styles dengan animasi */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+            padding: 12px 32px;
+            animation: buttonAppear 0.6s ease-out;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow:
+                0 15px 30px rgba(255, 105, 180, 0.4),
+                0 0 20px rgba(255, 182, 193, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.95);
+            transition: all 0.1s ease;
+        }
+
+        @keyframes buttonAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.8);
+            }
+
+            70% {
+                transform: translateY(-5px) scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .btn-default {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border-color: #ec4899;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: #4b5563;
+            border-color: #e5e7eb;
+        }
+
+        .btn-lg {
+            min-height: 56px;
+            padding: 16px 40px;
+            font-size: 18px;
+            border-radius: 28px;
+        }
+
+        /* EDIT: Warna dan efek teks judul */
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 32px;
+            /* EDIT: Ukuran font judul */
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ec4899;
+            /* EDIT: Warna judul */
+            animation: textGlow 2s ease-in-out infinite alternate;
+            /* EDIT: Animasi teks */
+        }
+
+        /* EDIT: Animasi text glow */
+        @keyframes textGlow {
+            0% {
+                text-shadow: 2px 2px 4px rgba(236, 72, 153, 0.3);
+                /* EDIT: Shadow awal */
+            }
+
+            100% {
+                text-shadow:
+                    2px 2px 8px rgba(236, 72, 153, 0.6),
+                    /* EDIT: Shadow akhir */
+                    0 0 15px rgba(244, 114, 182, 0.4);
+            }
+        }
+
+        .font-display {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+        }
+
+        .font-cute {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: #6b7280;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 280px;
+            margin: 30px auto;
+            animation: keypadAppear 0.8s ease-out;
+        }
+
+        @keyframes keypadAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .key {
+            background: white;
+            border: 3px solid #f9a8d4;
+            /* EDIT: Warna border keypad */
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 20px rgba(249, 168, 212, 0.3);
+            /* EDIT: Shadow keypad */
+            position: relative;
+            overflow: hidden;
+            animation: keyPop 0.6s ease-out;
+        }
+
+        .key::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .key:active::after {
+            width: 100px;
+            height: 100px;
+        }
+
+        /* EDIT: Animasi keypad */
+        @keyframes keyPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                /* EDIT: Transform awal */
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.1) rotate(10deg);
+                /* EDIT: Transform tengah */
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                /* EDIT: Transform akhir */
+                opacity: 1;
+            }
+        }
+
+        .key:hover {
+            background: #fdf2f8;
+            transform: translateY(-8px) scale(1.1) rotate(5deg);
+            box-shadow:
+                0 15px 30px rgba(249, 168, 212, 0.4),
+                0 0 0 3px rgba(249, 168, 212, 0.2);
+        }
+
+        /* EDIT: Warna dan animasi password display */
+        .password-display {
+            background: white;
+            border: 3px solid #f9a8d4;
+            /* EDIT: Warna border password */
+            border-radius: 16px;
+            padding: 20px;
+            margin: 24px auto;
+            width: 240px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 6px;
+            font-family: monospace;
+            font-size: 24px;
+            font-weight: 600;
+            box-shadow:
+                0 8px 25px rgba(249, 168, 212, 0.3),
+                /* EDIT: Shadow password */
+                inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: passwordPulse 1s ease-in-out infinite;
+            /* EDIT: Animasi password */
+        }
+
+        /* EDIT: Animasi password display */
+        @keyframes passwordPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow:
+                    0 8px 25px rgba(249, 168, 212, 0.3),
+                    /* EDIT: Shadow awal */
+                    inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            50% {
+                transform: scale(1.02);
+                /* EDIT: Scale tengah */
+                box-shadow:
+                    0 12px 35px rgba(249, 168, 212, 0.5),
+                    /* EDIT: Shadow tengah */
+                    inset 0 4px 8px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        /* EDIT: Warna dan animasi music control */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #f9a8d4, #ec4899);
+            /* EDIT: Warna tombol musik */
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow:
+                0 8px 25px rgba(236, 72, 153, 0.4),
+                /* EDIT: Shadow tombol musik */
+                0 0 0 3px rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: musicBeat 2s ease-in-out infinite, musicFloat 4s ease-in-out infinite;
+            /* EDIT: Animasi tombol musik */
+        }
+
+        .music-control:hover {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow:
+                0 12px 35px rgba(236, 72, 153, 0.6),
+                0 0 0 4px rgba(255, 255, 255, 0.9);
+        }
+
+        /* EDIT: Animasi tombol musik */
+        @keyframes musicBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            /* EDIT: Scale tengah */
+        }
+
+        @keyframes musicFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* EDIT: Warna loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fecdd3, #e9d5ff, #fecdd3);
+            /* EDIT: Warna background loading */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: loadingBackground 3s ease-in-out infinite;
+            /* EDIT: Animasi background loading */
+        }
+
+        @keyframes loadingBackground {
+
+            0%,
+            100% {
+                background: linear-gradient(135deg, #fecdd3, #e9d5ff, #fecdd3);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #e9d5ff, #fecdd3, #e9d5ff);
+            }
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* EDIT: Warna loading dots */
+        .loading-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            /* EDIT: Warna loading dots */
+            animation: loadingBounce 1s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+            /* EDIT: Shadow loading dots */
+        }
+
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* EDIT: Animasi loading dots */
+        @keyframes loadingBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+                /* EDIT: Shadow awal */
+            }
+
+            50% {
+                transform: translateY(-20px) scale(1.2);
+                /* EDIT: Posisi dan scale tengah */
+                box-shadow: 0 8px 20px rgba(236, 72, 153, 0.6);
+                /* EDIT: Shadow tengah */
+            }
+        }
+
+        /* Decorations dengan lebih banyak animasi */
+        .decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            animation: floatRandom 8s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        /* EDIT: Animasi floating elements */
+        @keyframes floatRandom {
+
+            0%,
+            100% {
+                transform:
+                    translateY(0px) translateX(0px) rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform:
+                    translateY(-40px) translateX(20px) rotate(90deg) scale(1.1);
+                /* EDIT: Transform 25% */
+            }
+
+            50% {
+                transform:
+                    translateY(-20px) translateX(-15px) rotate(180deg) scale(0.9);
+                /* EDIT: Transform 50% */
+            }
+
+            75% {
+                transform:
+                    translateY(-30px) translateX(10px) rotate(270deg) scale(1.05);
+                /* EDIT: Transform 75% */
+            }
+        }
+
+        /* EDIT: Warna confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+            z-index: 100;
+            animation: confettiFall 2.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            border-radius: 50%;
+        }
+
+        /* EDIT: Animasi confetti */
+        @keyframes confettiFall {
+            0% {
+                transform:
+                    translateY(-100px) rotate(0deg) scale(0.5);
+                /* EDIT: Transform awal */
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+                transform:
+                    translateY(-50px) rotate(180deg) scale(1);
+                /* EDIT: Transform 10% */
+            }
+
+            100% {
+                transform:
+                    translateY(100vh) rotate(720deg) scale(1.2);
+                /* EDIT: Transform akhir */
+                opacity: 0;
+            }
+        }
+
+        /* Background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* EDIT: Warna particles background */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            /* EDIT: Warna particles */
+            border-radius: 50%;
+            animation: particleFloat 10s linear infinite;
+        }
+
+        /* EDIT: Animasi particles */
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                /* EDIT: Transform akhir */
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+
+            .page {
+                padding: 30px 20px;
+            }
+
+            .character {
+                width: 140px;
+                height: 140px;
+                font-size: 56px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .btn-lg {
+                padding: 14px 32px;
+            }
+        }
+
+        .floating-element {
+            filter: brightness(1.1) saturate(0.8) blur(0.4px);
+        }
+
+        .sparkle-animate {
+            animation: sparklePulse 1.8s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes sparklePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+                filter: brightness(1.6);
+            }
+        }
+
+
+        .heart-ribbon-animate {
+            animation: ribbon 3.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes ribbon {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .ribbon-animate {
+            animation: sway 5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-30deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(30deg) scale(1.05);
+            }
+        }
+
+
+
+        .heart-animate {
+            animation: heartbeat 1.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.15);
+            }
+
+            50% {
+                transform: scale(0.95);
+            }
+
+            75% {
+                transform: scale(1.1);
+            }
+        }
+
+        .flower-animate {
+            animation: bloom 2.8s ease-in-out infinite,
+                spinSlow 8s linear infinite,
+                fadeSoft 2.5s ease-in-out infinite;
+            transform-origin: center;
+            display: inline-block;
+        }
+
+        /* Efek mengembang */
+        @keyframes bloom {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(3);
+            }
+        }
+
+        /* Efek berputar pelan */
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Efek berkedip */
+        @keyframes fadeSoft {
+
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .falling {
+            position: fixed;
+            top: -5%;
+            left: 0;
+            color: #ff8dcf;
+            font-size: 24px;
+            z-index: 999999;
+            /* super tinggi, biar di atas card */
+            pointer-events: none;
+            user-select: none;
+            animation: fall 5s linear forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-110vh);
+                /* terbang ke atas */
+                opacity: 0;
+            }
+        }
+
+        .rising {
+            position: fixed;
+            bottom: 0;
+            z-index: 9999;
+            pointer-events: none;
+            animation-timing-function: linear;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- halaman loading -->
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="text-center"
+            style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center;">
+            <!-- EDIT: Emoji karakter loading screen -->
+            <div class="character loading">
+                <img src="assets/media/loading.gif" alt="Loading...">
+            </div>
+            <!-- EDIT: Teks loading screen -->
+            <p class="text-2xl font-display font-semibold text-pink-600 mb-6 flex items-center justify-center gap-2"
+                style="animation: textGlow 2s ease-in-out infinite alternate;"><svg xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-ribbon-icon lucide-ribbon ribbon-animate">
+                    <path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+                    <path d="m12 18 2.57-3.5" />
+                    <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+                    <path d="M9.35 14.53 12 11.22" />
+                    <path
+                        d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+                </svg> Tunggu sebentar ya nanasky~ <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-ribbon-icon lucide-ribbon ribbon-animate">
+                    <path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+                    <path d="m12 18 2.57-3.5" />
+                    <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+                    <path d="M9.35 14.53 12 11.22" />
+                    <path
+                        d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+                </svg>
+            </p>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+            <p style="color: #f472b6;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-ribbon-icon lucide-ribbon ribbon-animate">
+                    <path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+                    <path d="m12 18 2.57-3.5" />
+                    <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+                    <path d="M9.35 14.53 12 11.22" />
+                    <path
+                        d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+                </svg> Sedang mempersiapkan kejutan... <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-ribbon-icon lucide-ribbon ribbon-animate">
+                    <path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+                    <path d="m12 18 2.57-3.5" />
+                    <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+                    <path d="M9.35 14.53 12 11.22" />
+                    <path
+                        d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+                </svg>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="assets/music/lagu.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar musik.
+    </audio>
+
+    <!-- Music Control -->
+    <button class="music-control" id="musicToggle">🎵</button>
+
+    <!-- halaman 1 -->
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Page 1: Password Gate -->
+        <div class="page" id="page1">
+            <!-- EDIT: Emoji karakter page 1 -->
+            <div class="character one">
+                <img src="assets/media/1.gif" alt="karakter lucu">
+            </div>
+            <!-- EDIT: Teks page 1 -->
+            <h1 class="font-display">Haii Na Masukin password dulu yaa </h1>
+            <p class="font-cute text-pink-500" style="animation-delay: 0.3s;">Clue: Tanggal spesial kamu <svg
+                    xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-sparkles-icon lucide-sparkles sparkle-animate">
+                    <path
+                        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                    <path d="M20 2v4" />
+                    <path d="M22 4h-4" />
+                    <circle cx="4" cy="20" r="2" />
+                </svg>
+
+            <div class="password-display" id="passwordDisplay">●●●●●●</div>
+
+            <div class="keypad">
+                <div class="key" onclick="addPassword('1')">1</div>
+                <div class="key" onclick="addPassword('2')">2</div>
+                <div class="key" onclick="addPassword('3')">3</div>
+                <div class="key" onclick="addPassword('4')">4</div>
+                <div class="key" onclick="addPassword('5')">5</div>
+                <div class="key" onclick="addPassword('6')">6</div>
+                <div class="key" onclick="addPassword('7')">7</div>
+                <div class="key" onclick="addPassword('8')">8</div>
+                <div class="key" onclick="addPassword('9')">9</div>
+                <div class="key" onclick=""></div>
+                <div class="key" onclick="addPassword('0')">0</div>
+                <div class="key" onclick=""></div>
+                <div></div>
+            </div>
+
+            <button class="btn btn-default btn-lg" onclick="clearPassword()" style="animation-delay: 0.8s;">
+                Clear
+            </button>
+            <button class="btn btn-default btn-lg" onclick="checkPassword()" style="animation-delay: 0.8s;">
+                Enter
+            </button>
+
+        </div>
+
+        <!-- halaman 2 -->
+        <!-- Page 2: Welcome -->
+        <div class="page" id="page2">
+            <!-- EDIT: Emoji karakter page 2 -->
+            <div class="character two">
+                <img src="assets/media/2.gif" alt="karakter lucu">
+            </div>
+            <!-- EDIT: Teks page 2 -->
+            <h1 class="font-display text-4xl">Hore kamu berhasil masuk!</h1>
+            <p class="text-2xl font-cute text-pink-600 flex items-center justify-center gap-2"
+                style="animation-delay: 0.4s;">
+                Selamat datang nanasky~ <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"
+                    viewBox="0 0 24 24" fill="#ec4899" stroke="pink" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="vertical-align:middle; margin-bottom: 2px;"
+                    class="lucide lucide-heart-icon lucide-heart heart-animate">
+                    <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                </svg>
+            </p>
+            <button class="btn btn-default btn-lg" onclick="showPage('page3')"
+                style="margin-top: 30px; animation-delay: 0.6s;">
+                Lanjut <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-right-icon lucide-chevron-right">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- halaman 3 -->
+        <!-- Page 3: Choice -->
+        <div class="page" id="page3">
+            <!-- EDIT: Emoji karakter page 3 -->
+            <div class="character three">
+                <img src="assets/media/3.gif" alt="karakter lucu">
+            </div>
+            <!-- EDIT: Teks page 3 -->
+            <h1 class="font-display text-3xl flex items-center justify-center gap-2">
+                Mau lanjut nggak? <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                    fill="#ec4899" stroke="pink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align:middle; margin-bottom: 2px;"
+                    class="lucide lucide-heart-icon lucide-heart heart-animate">
+                    <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                </svg>
+            </h1>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                <button class="btn btn-secondary btn-lg" onclick="showAngry()" style="animation-delay: 0.3s;">
+                    Gamau males <i data-lucide="Frown"></i>
+                </button>
+                <button class="btn btn-default btn-lg" onclick="showPage('page4')" style="animation-delay: 0.5s;">
+                    Lanjut dong <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="vertical-align:middle; margin-bottom: 2px;"
+                        class="lucide lucide-heart-icon lucide-heart">
+                        <path
+                            d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- halaman 4 -->
+        <!-- Page 4: Thank You -->
+        <div class="page" id="page4">
+            <!-- EDIT: Emoji karakter page 4 -->
+            <div class="character four">
+                <img src="assets/media/4.gif" alt="karakter lucu">
+            </div>
+            <!-- EDIT: Teks page 4 -->
+            <h1 class="font-display text-4xl flex items-center justify-center gap-3">
+                Hehe makasih ya udah lanjut 💞
+            </h1>
+            <p class="text-3xl font-cute text-pink-600" style="animation-delay: 0.4s;">kamu keren banget!</p>
+            <button class="btn btn-default btn-lg" onclick="showPage('page5')"
+                style="margin-top: 30px; animation-delay: 0.6s;">
+                Lanjut <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-right-icon lucide-chevron-right">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- halaman 5 -->
+        <!-- Page 5: Birthday Celebration -->
+        <div class="page" id="page5">
+            <!-- EDIT: Emoji karakter page 5 -->
+            <div class="character five">
+                <img src="assets/media/5.gif" alt="karakter lucu">
+            </div>
+            <!-- EDIT: Teks page 5 -->
+            <h1
+                class="font-display text-5xl bg-gradient-to-r from-pink-500 via-purple-500 to-pink-600 bg-clip-text text-transparent">
+                Selamat Ulang Tahun Ya Nana!! <i data-lucide="party-popper"></i><i data-lucide="party-popper"></i>
+            </h1>
+            <p class="text-2xl font-cute text-pink-600 flex items-center justify-center gap-3 mt-6"
+                style="animation-delay: 0.4s;">
+                Semoga hari kamu seindah senyum kamu hehe~ <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-bottom: 2px;"
+                    class="lucide lucide-heart-icon lucide-heart heart-ribbon-animate">
+                    <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                </svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-ribbon-icon lucide-ribbon heart-ribbon-animate">
+                    <path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+                    <path d="m12 18 2.57-3.5" />
+                    <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+                    <path d="M9.35 14.53 12 11.22" />
+                    <path
+                        d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+                </svg>
+            </p>
+            <button class="btn btn-default btn-lg" onclick="showPage('page6')"
+                style="margin-top: 40px; animation-delay: 0.8s;">
+                Lanjut <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-right-icon lucide-chevron-right">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- halaman 6 -->
+        <!-- Page 6: Final Message -->
+        <div class="page" id="page6">
+            <!-- EDIT: Emoji karakter page 6 -->
+            <div class="character six">
+                <img src="assets/media/6.gif" alt="karakter lucu">
+            </div>
+            <!-- EDIT: Teks page 6 -->
+            <h1
+                class="font-display text-4xl bg-gradient-to-r from-pink-500 via-purple-500 to-pink-600 bg-clip-text text-transparent">
+                Selamat ulang tahun yang ke-18! <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-flower-icon lucide-flower flower-animate">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" />
+                    <path d="M12 7.5V9" />
+                    <path d="M7.5 12H9" />
+                    <path d="M16.5 12H15" />
+                    <path d="M12 16.5V15" />
+                    <path d="m8 8 1.88 1.88" />
+                    <path d="M14.12 9.88 16 8" />
+                    <path d="m8 16 1.88-1.88" />
+                    <path d="M14.12 14.12 16 16" />
+                </svg>
+            </h1>
+            <div class="bg-white/80 rounded-3xl p-6 mt-6 text-left" style="animation: fadeInUp 1s ease-out 0.5s both;">
+                <!-- EDIT: Pesan akhir untuk Nana -->
+                <p id="finalMessage" class="text-lg font-cute text-pink-700 leading-relaxed"></p>
+                <hr style="border: 1px solid pink;">
+                <button class="btn btn-default btn-lg" onclick="restartWebsite()"
+                    style="margin-top: 40px; animation-delay: 0.8s;">Ulang dari awal</button>
+            </div>
+            <br>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="deeppink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="vertical-align: middle; margin-bottom: 2px;"
+                class="lucide lucide-sparkles-icon lucide-sparkles sparkle-animate">
+                <path
+                    d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                <path d="M20 2v4" />
+                <path d="M22 4h-4" />
+                <circle cx="4" cy="20" r="2" />
+            </svg> Dengan cinta dan doa terbaik dari Bojem <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="deeppink" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                class="lucide lucide-sparkles-icon lucide-sparkles sparkle-animate">
+                <path
+                    d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                <path d="M20 2v4" />
+                <path d="M22 4h-4" />
+                <circle cx="4" cy="20" r="2" />
+            </svg>
+            <br>
+            <footer className="text-sm text-pink-600">- 13 Oktober 2025</footer>
+            <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+        </div>
+
+        <!-- halaman tolak -->
+        <!-- Error 1 -->
+        <div class="page" id="errorPage">
+            <!-- EDIT: Emoji karakter error page -->
+            <div class="character no">
+                <img src="assets/media/wrong.gif" alt="karakter marah">
+            </div>
+            <!-- EDIT: Teks error page -->
+            <h1 class="font-display text-red-500 text-4xl">Apaan gitu aja gatau!!</h1>
+            <p class="text-red-400 font-cute text-lg">Coba lagi deku sampai bisa... Ini password spesial loh!</p>
+            <button class="btn btn-default btn-lg" onclick="showPage('page1')" style="margin-top: 30px;">
+                Kembali
+            </button>
+        </div>
+
+        <!-- Angry Page -->
+        <div class="page" id="angryPage">
+            <!-- EDIT: Emoji karakter angry page -->
+            <div class="character no">
+                <img src="assets/media/no.gif" alt="karakter marah">
+            </div>
+            <!-- EDIT: Teks angry page -->
+            <h1 class="font-display text-red-500 text-4xl flex items-center justify-center gap-3">
+                Huh! Kamu harus lanjut! <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25"
+                    viewBox="0 0 24 24" fill="none" stroke="orange" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="vertical-align: middle; margin-bottom: 2px;"
+                    class="lucide lucide-sparkles-icon lucide-sparkles sparkle-animate">
+                    <path
+                        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+                    <path d="M20 2v4" />
+                    <path d="M22 4h-4" />
+                    <circle cx="4" cy="20" r="2" />
+                </svg>
+            </h1>
+            <p class="text-red-400 font-cute text-lg">Aku udah siapin sesuatu spesial loh~</p>
+            <button class="btn btn-default btn-lg" onclick="showPage('page3')" style="margin-top: 30px;">
+                Yaudah deh <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-rotate-ccw-icon lucide-rotate-ccw">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentPassword = '';
+        const correctPassword = '0'; // EDIT: Password yang benar (tanggal lahir Nana)
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', function () {
+            // Create background particles
+            createParticles();
+
+            // Hide loading screen after 2 seconds
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+                showPage('page1');
+                createDecorations();
+            }, 8000);
+
+            // Keyboard support
+            document.addEventListener('keydown', function (event) {
+                if (event.key >= '0' && event.key <= '9') {
+                    addPassword(event.key);
+                } else if (event.key === 'Backspace') {
+                    clearPassword();
+                } else if (event.key === 'Enter') {
+                    if (document.getElementById('page1').classList.contains('active')) {
+                        checkPassword();
+                    }
+                }
+            });
+
+            // Music toggle
+            document.getElementById('musicToggle').addEventListener('click', function () {
+                this.textContent = this.textContent === '🎵' ? '🔇' : '🎵';
+                createButtonSparkle(this);
+            });
+        });
+
+        // Password functions
+        function addPassword(number) {
+            if (currentPassword.length < 6) {
+                currentPassword += number;
+                updatePasswordDisplay();
+                createKeyPressEffect(event);
+            }
+        }
+
+        function clearPassword() {
+            currentPassword = '';
+            updatePasswordDisplay();
+        }
+
+        function updatePasswordDisplay() {
+            const display = document.getElementById('passwordDisplay');
+            display.textContent = currentPassword.padEnd(6, '●').slice(0, 6);
+        }
+
+        function checkPassword() {
+            if (currentPassword === correctPassword) {
+                //   createConfetti();
+                setTimeout(() => showPage('page2'), 800);
+            } else {
+                showPage('errorPage');
+            }
+            currentPassword = '';
+            updatePasswordDisplay();
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            stopFallingSymbols();
+            stopRisingSymbols();
+
+            // Show target page
+            setTimeout(() => {
+                document.getElementById(pageId).classList.add('active');
+            }, 100);
+
+            // Kalau halaman 2 → aktifkan efek naik
+            if (pageId === 'page2') {
+                startRisingSymbols();
+            }
+
+            // Special effects for celebration pages
+            if (pageId === 'page5' || pageId === 'page6') {
+                //   createConfetti();
+                createSparkleBurst();
+            }
+
+            // kalau page 6, baru mulai animasi mengetik
+            if (pageId === 'page6') {
+                confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+                startFallingSymbols();
+                startTypingEffect();
+                confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+                typeText(fullLetter, document.getElementById('letterText'), 25);
+            }
+        }
+
+        let fallingInterval = null; // simpan ID interval global
+
+        function startFallingSymbols() {
+            if (fallingInterval) return; // kalau udah jalan, jangan dobel
+            const symbols = ['💗', '✨'];
+
+            fallingInterval = setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('falling');
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = 20 + Math.random() * 20 + 'px';
+                el.style.animationDuration = 3 + Math.random() * 3 + 's';
+                el.style.opacity = 0.7 + Math.random() * 0.3;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 6000);
+            }, 250);
+        }
+
+        let risingInterval = null;
+
+        function startRisingSymbols() {
+            if (risingInterval) return; // biar gak dobel
+
+            const symbols = ['🌸', '💖', '✨']; // bebas kamu ubah
+
+            risingInterval = setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('rising');
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.bottom = '-30px'; // mulai dari bawah layar
+                el.style.fontSize = 20 + Math.random() * 20 + 'px';
+                el.style.opacity = 0.2 + Math.random() * 0.3;
+                document.body.appendChild(el);
+
+                // animasi ke atas
+                el.style.animation = `rise ${3 + Math.random() * 2}s linear forwards`;
+
+                setTimeout(() => el.remove(), 5000);
+            }, 300);
+        }
+
+        function stopRisingSymbols() {
+            if (risingInterval) {
+                clearInterval(risingInterval);
+                risingInterval = null;
+            }
+            document.querySelectorAll('.rising').forEach(el => el.remove());
+        }
+
+
+        function stopFallingSymbols() {
+            // Hentikan interval animasi
+            if (fallingInterval) {
+                clearInterval(fallingInterval);
+                fallingInterval = null;
+            }
+
+            // Hapus semua elemen emoji yang masih jatuh
+            document.querySelectorAll('.falling').forEach(el => el.remove());
+        }
+
+
+
+
+
+
+        function showAngry() {
+            showPage('angryPage');
+        }
+
+        // Effect functions partikel background
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 8) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function createDecorations() {
+            if (document.querySelector('.decorations')) return; // biar gak dobel bikin dekorasi
+            const container = document.createElement('div');
+            container.className = 'decorations';
+
+            // EDIT: Emoji untuk floating decorations
+            const elements = ['💖', '💕', '✨', '🌸', '🎀', '⭐', '🌷', '💗'];
+
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.innerHTML = elements[i % elements.length];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 8 + 's';
+                element.style.fontSize = (20 + Math.random() * 25) + 'px';
+                element.style.opacity = 0.1 + Math.random() * 0.2;
+                container.appendChild(element);
+            }
+
+            document.body.appendChild(container);
+        }
+
+        function createKeyPressEffect(event) {
+            if (event && event.target) {
+                const key = event.target;
+                key.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    key.style.transform = '';
+                }, 150);
+            }
+        }
+
+        function createButtonSparkle(element) {
+            const rect = element.getBoundingClientRect();
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.width = '8px';
+                sparkle.style.height = '8px';
+                sparkle.style.background = 'radial-gradient(circle, #fff, #ffb6c1)';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.left = (rect.left + rect.width / 2) + 'px';
+                sparkle.style.top = (rect.top + rect.height / 2) + 'px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '1000';
+                sparkle.style.animation = `sparkleFly 1s ease-out forwards ${i * 0.1}s`;
+
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+
+            // Add sparkle fly animation
+            const style = document.createElement('style');
+            style.textContent = `
+          @keyframes sparkleFly {
+              0% { 
+                  transform: translate(0, 0) scale(1); 
+                  opacity: 1; 
+              }
+              100% { 
+                  transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * -100 - 50}px) scale(0); 
+                  opacity: 0; 
+              }
+          }
+      `;
+            document.head.appendChild(style);
+        }
+
+        function createConfetti() {
+            // EDIT: Warna-warna confetti
+            const colors = ['#ffc0cb', '#ffb6c1', '#ff69b4', '#ff1493', '#dda0dd', '#ee82ee', '#fef08a', '#86efac'];
+
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDelay = i * 0.05 + 's';
+                    confetti.style.width = (8 + Math.random() * 8) + 'px';
+                    confetti.style.height = (8 + Math.random() * 8) + 'px';
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 2500);
+                }, i * 30);
+            }
+        }
+
+
+        function createSparkleBurst() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createButtonSparkle({
+                        getBoundingClientRect: () => ({
+                            left: Math.random() * window.innerWidth,
+                            top: Math.random() * window.innerHeight,
+                            width: 0,
+                            height: 0
+                        })
+                    });
+                }, i * 100);
+            }
+        }
+
+        // 🔄 Fungsi restart penuh website
+        let typingTimeout = null; // untuk jaga-jaga kalau efek mengetik aktif
+
+        function restartWebsite() {
+            console.log("🔁 Restart dipanggil...");
+
+            // 1. Hentikan animasi jatuh
+            stopFallingSymbols();
+
+            // 2. Hapus efek typing yang masih jalan
+            if (typingTimeout) clearTimeout(typingTimeout);
+
+            // 3. Hapus teks hasil typing (halaman 6)
+            const finalMsg = document.getElementById("finalMessage");
+            if (finalMsg) finalMsg.innerHTML = "";
+
+            // 4. Kembalikan halaman ke page1
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById("page1").classList.add("active");
+
+            // 5. Reset password
+            currentPassword = "";
+            const display = document.getElementById("passwordDisplay");
+            if (display) display.textContent = "●●●●●●";
+
+            // 6. Munculkan tombol Clear lagi (kalau sempat hilang)
+            const clearBtn = document.querySelector('button[onclick="clearPassword()"]');
+            if (clearBtn) {
+                clearBtn.style.display = "inline-block";
+                clearBtn.style.opacity = "1";
+                clearBtn.disabled = false; // pastikan tidak disabled
+            }
+
+            // 7. Bersihkan semua emoji/dekorasi jatuh
+            document.querySelectorAll(".falling").forEach(el => el.remove());
+        }
+
+
+        const music = document.getElementById("bgMusic");
+        const musicToggle = document.getElementById("musicToggle");
+        let isPlaying = false;
+
+        musicToggle.addEventListener("click", () => {
+            if (!isPlaying) {
+                music.play();
+                isPlaying = true;
+                musicToggle.textContent = "🔇";
+            } else {
+                music.pause();
+                isPlaying = false;
+                musicToggle.textContent = "🎵";
+            }
+        });
+
+        // Autoplay setelah loading selesai (setelah loading screen hilang)
+        window.addEventListener("load", () => {
+            const loadingScreen = document.getElementById("loadingScreen");
+            setTimeout(() => {
+                loadingScreen.style.display = "none";
+                // Coba play otomatis (browser butuh interaksi dulu, tapi dicoba)
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicToggle.textContent = "🔇";
+                }).catch(() => {
+                    console.log("Autoplay diblokir, user perlu klik tombol 🎵 dulu.");
+                });
+            }, 8000);
+        });
+
+        // Fungsi efek mengetik
+        function startTypingEffect() {
+            const text = `Hai, Nana.<br><br>
+Selamat ulang tahun, ya. 🌷<br>
+Cieee udah 18 tahun kamu ada di dunia ini, dan nambah dewasa ya Nanasky — dunia lebih hangat saat ada kamu nanasky.<br><br>
+Aku tahu sekarang kita punya jalan masing-masing, kamu dengan dunia kuliahmu yang baru, dengan semua semangat dan keberanianmu merantau jauh dari rumah, bertemu teman-teman baru, dan mungkin aja suatu saat kamu juga bertemu dengan cowok baru. Ku harap apapun itu yang terbaik buat kamu yaaa.<br><br>
+Nana yang dulu aku kenal — yang ceria, kalem, dan punya tawa yang selalu menular — ternyata masih sama. Bedanya, sekarang kamu lebih kuat dan berani menghadapi dunia.<br><br>
+Terima kasih karena pernah hadir di hidupku Nanasky dan meski waktu membuat kita berjalan di jalan yang berbeda, aku tetap berdoa semoga segala hal baik selalu datang menghampirimu.<br><br>
+Kamu pantas dapat yang terbaik nanasky 💖`;
+
+            const element = document.getElementById("finalMessage");
+            element.innerHTML = ""; // bersihkan dulu biar mulai dari kosong
+            let index = 0;
+            const speed = 130; // kecepatan ketik (ms per karakter)
+
+            document.querySelector(".btn").style.opacity = 0;
+
+            function typeWriter() {
+                if (index < text.length) {
+                    const currentChar = text.charAt(index);
+                    if (currentChar === "<") {
+                        const closingIndex = text.indexOf(">", index);
+                        element.innerHTML += text.substring(index, closingIndex + 1);
+                        index = closingIndex + 1;
+                    } else {
+                        element.innerHTML += currentChar;
+                        index++;
+                    }
+                    typingTimeout = setTimeout(typeWriter, speed);
+                } else {
+                    document.querySelector(".btn").style.opacity = 1;
+                }
+            }
+
+            typeWriter();
+        }
+    </script>
+
+</body>
+
+</html>
+
+<!-- sblm dihias" lagi -->
